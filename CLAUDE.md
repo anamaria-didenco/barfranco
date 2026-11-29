@@ -150,6 +150,12 @@ on the first screen or the events covers; none under reduced motion). New pages:
 - **The Robbie Williams promotion is over (owner, 26 Nov 2026: "remove the Robbie Williams").** The line under the enquiry form on
   Functions and Christmas is gone, `/robbie/` is a forward to `/functions/` (noindex) and it is out of `sitemap.xml`. Do not bring
   the promotion or its wording back.
+- **Event prices exclude GST, and every place that shows one says so (owner, 29 Nov 2026).** The wording is "All prices exclude GST"
+  (or "plus GST" / "+ GST" inside a line). It sits on the EVENTI card on Functions and Corporate events (`.card-gst`), under
+  Christmas's three menu cards, on Christmas's menu card, deposit ("from $500 + GST") and its two answers that quote a price (visible
+  text and FAQPage schema alike), on the menu covers on Weddings and Private dining, in Private dining's page description, on every
+  event sheet on Menus, on the Events pack page and in both PDFs. When you add an event price anywhere, add the GST wording with it.
+  The everyday food and drinks menus are consumer prices and carry no GST note.
 - **Restaurant is on Home's system** (`html.ed.ed-rest`, `home-ed.css` + `home-ed.js` instead of `site-ed.*`): a full-screen room hero
   with the title on it (flat Deep Red veil), 01 The room, a daylight film still, 02 What we cook (a dish and the printed pasta card),
   03 The evening on Deep Red, 04 Getting here, 05 Book with the widget. Restaurant-only styles at the end of `home-ed.css`.
