@@ -156,6 +156,8 @@ on the first screen or the events covers; none under reduced motion). New pages:
   text and FAQPage schema alike), on the menu covers on Weddings and Private dining, in Private dining's page description, on every
   event sheet on Menus, on the Events pack page and in both PDFs. When you add an event price anywhere, add the GST wording with it.
   The everyday food and drinks menus are consumer prices and carry no GST note.
+- **Walk-ins are "always welcome" (owner, Dec 2026), never "at the bar":** the Walk-ins line on Restaurant, Book a table and Pasta
+  fresca reads "always welcome", and Home's A table tonight says "Walk-ins always welcome."
 - **Restaurant is on Home's system** (`html.ed.ed-rest`, `home-ed.css` + `home-ed.js` instead of `site-ed.*`): a full-screen room hero
   with the title on it (flat Deep Red veil), 01 The room, a daylight film still, 02 What we cook (a dish and the printed pasta card),
   03 The evening on Deep Red, 04 Getting here, 05 Book with the widget. Restaurant-only styles at the end of `home-ed.css`.
