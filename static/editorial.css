@@ -1321,3 +1321,5 @@ p,li,blockquote,figcaption{text-wrap:pretty}
 }
 /* the narrowest phones (320px): the footer's email address was wider than its column; it may break to a second line */
 @media (max-width:350px){.fcols a{overflow-wrap:anywhere}}
+/* the GST line under a price card (owner, Nov 2026: every event price says it excludes GST) */
+.card .card-gst{margin:12px 0 0;text-align:left}
