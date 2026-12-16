@@ -158,6 +158,13 @@ on the first screen or the events covers; none under reduced motion). New pages:
   The everyday food and drinks menus are consumer prices and carry no GST note.
 - **Walk-ins are "always welcome" (owner, Dec 2026), never "at the bar":** the Walk-ins line on Restaurant, Book a table and Pasta
   fresca reads "always welcome", and Home's A table tonight says "Walk-ins always welcome."
+- **December 2026 design fixes (owner: "fix everything").** Our story is set to be read on desktop: the reading column starts about a
+  quarter of the way in, at a larger size, with less air between its short sections (`.pg-story` block at the end of `editorial.css`).
+  On phones the food sheet on Menus is at reading size like the drinks sheet (15px, the frame, title and centred courses kept); this
+  replaces the earlier "printed page scaled to the screen" call. Negroni bar has one section for the recipe and the drinks menu (the
+  second framed card is gone) and its room chapter is 02. Christmas shows prices once, on the menu card (the three top cards carry
+  the name and one line). **The evening version no longer switches itself on after 9pm** (`isNight()` in `editorial.js`; it made the
+  dining pages Deep Red while Home, Restaurant and the events pages stayed Paper); `?lights=night` still previews it.
 - **Restaurant is on Home's system** (`html.ed.ed-rest`, `home-ed.css` + `home-ed.js` instead of `site-ed.*`): a full-screen room hero
   with the title on it (flat Deep Red veil), 01 The room, a daylight film still, 02 What we cook (a dish and the printed pasta card),
   03 The evening on Deep Red, 04 Getting here, 05 Book with the widget. Restaurant-only styles at the end of `home-ed.css`.

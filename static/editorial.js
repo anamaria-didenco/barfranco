@@ -12,7 +12,10 @@ function nz(){var p={};try{new Intl.DateTimeFormat('en-NZ',{timeZone:'Pacific/Au
 function lget(k){try{return localStorage.getItem(k)}catch(e){return null}}function lset(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 var lights=new URLSearchParams(location.search).get('lights')||lget('bf-lights')||'auto';
 if(lget('bf-motion')==='calm')R.classList.add('calm');
-function isNight(){if(lights==='night')return true;if(lights==='day')return false;var h=nz().h;return h>=21||h<4}
+/* owner, Dec 2026: the evening version no longer switches itself on after 9pm (it turned the dining pages Deep Red while Home,
+   Restaurant and the events pages stayed Paper, so the colours flipped from page to page). ?lights=night still shows it.
+   To bring the 9pm switch back: return lights==='night'||(lights!=='day'&&(nz().h>=21||nz().h<4)) */
+function isNight(){return lights==='night'}
 /* the four events pages (html.sd) have no night palette: they keep their day colours after 9pm */
 R.classList.toggle('night',isNight()&&!R.classList.contains('sd'));
 
