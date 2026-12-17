@@ -1348,3 +1348,5 @@ p,li,blockquote,figcaption{text-wrap:pretty}
  .pg-story .g2.st-row{grid-template-columns:minmax(0,220px) minmax(0,1fr);column-gap:clamp(32px,4vw,64px)}
  .pg-story .st-row .sig img{width:100%}
 }
+/* the page's own scrollbar, where the browser draws one: Deep Red on Paper, not system grey */
+html{scrollbar-color:rgba(108,6,0,.5) var(--pp)}

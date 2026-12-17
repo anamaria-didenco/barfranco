@@ -123,3 +123,49 @@ html:not(.ed) .lv-head{display:none}
  .fx .fx-facts b{margin-top:0;text-align:right;max-width:64%}
  .fx .fx-ask{justify-content:space-between}
 }
+
+/* ==== The curated pass (owner, Dec 2026: "more premium and high-end, curated and designed"). Home is still the reference:
+   its chapter mark, its margin and its bookends now run through every page.
+   1 · The chapter mark: a chapter's number stands upright over a short hairline, as on Home and Restaurant
+       (markup: <p class="eb ch"><span class="ch-n">01</span><span class="ch-d"> · </span>label</p>).
+   2 · On wide screens a two-part chapter (.wrap.g2) sits on Home's twelve columns: the mark in the margin, the words
+       from column 3, the card, list or photograph from column 9. The opening words under the hero use the same columns.
+   3 · Bookends: a page closes the way it opens, the last word on the left and its ask on the right, on one line. ==== */
+.eb.ch{display:block;justify-self:stretch;width:100%}
+.eb.ch .ch-d{display:none}
+.eb.ch .ch-n{display:block;width:min(100%,124px);margin:0 0 clamp(22px,2.6vw,40px);padding-top:12px;border-top:1px solid currentColor;font-style:normal;font-size:15px;line-height:1;letter-spacing:.06em;font-variant-numeric:lining-nums tabular-nums}
+.stack>.eb.ch{margin-bottom:-4px}
+@media (max-width:860px){
+ .eb.ch .ch-n{width:100%;margin-bottom:24px}
+ /* the events pages' phone chapters already carry the number and the name on their row */
+ .chap .eb.ch[data-ch-eb]{display:none}
+ /* a chapter that opens on its photograph: the mark still comes first, as on Home */
+ html:not(.ed):not(.sd) .sec>.wrap.g2:has(>.ph:first-child+.stack>.eb.ch){position:relative;padding-top:58px}
+ html:not(.ed):not(.sd) .sec>.wrap.g2>.ph:first-child+.stack>.eb.ch .ch-n{position:absolute;top:0;left:var(--gx);right:var(--gx);width:auto;margin:0}
+}
+@media (min-width:1240px){
+ html:not(.ed):not(.sd) .sec:not(.enq)>.wrap.g2{position:relative;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start!important}
+ html:not(.ed):not(.sd) .sec:not(.enq)>.wrap.g2>:first-child{grid-column:3/8}
+ html:not(.ed):not(.sd) .sec:not(.enq)>.wrap.g2>:last-child{grid-column:9/13}
+ html:not(.ed):not(.sd) .sec:not(.enq)>.wrap.g2>:last-child:not(.stack){justify-self:stretch;max-width:none}
+ html:not(.ed):not(.sd) .sec:not(.enq)>.wrap.g2>:first-child:not(.stack)+.stack{align-self:center}
+ html:not(.ed):not(.sd) .sec:not(.enq)>.wrap.g2>.ph+.stack .d2{font-size:clamp(28px,2.9vw,44px)}
+ html:not(.ed):not(.sd) .sec:not(.enq)>.wrap.g2 .eb.ch .ch-n,
+ html:not(.ed):not(.sd) .sec:not(.enq)>.wrap.g2>.stack:first-child>.eb:first-child:not(.ch){position:absolute;left:var(--gx);top:0;width:calc((100% - 2*var(--gx) - 264px)/6 + 24px);margin:0}
+ /* a chapter with no number carries its label in the margin instead, as Home's welcome does */
+ html:not(.ed):not(.sd) .sec:not(.enq)>.wrap.g2>.stack:first-child>.eb:first-child:not(.ch){padding:12px 12px 0 0;border-top:1px solid currentColor;line-height:1.35;text-wrap:balance}
+ /* the opening words: the line and the ask start on the same column as the cards below */
+ html:not(.ed):not(.sd) [data-hero] .hero-cap>*{grid-column:9/13}
+ html:not(.ed):not(.sd) [data-hero] .hero-cap .hc-h{grid-column:1/9}
+}
+/* 3 · bookends */
+html:not(.ed):not(.sd) .sec.cta>.wrap>.d1{max-width:none;font-size:clamp(32px,4.4vw,68px)}
+@media (min-width:901px){
+ html:not(.ed):not(.sd) .sec.cta>.wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
+ html:not(.ed):not(.sd) .sec.cta>.wrap>*{grid-column:1/9}
+ html:not(.ed):not(.sd) .sec.cta>.wrap>.cta-row{grid-column:9/13;grid-row:1/span 3;align-self:end;margin:0 0 6px}
+}
+/* a menu card's leader is never a stub of three dots: a long name turns sooner and leaves the dots room */
+@media (min-width:621px){html:not(.ed) .card li div i{min-width:44px}}
+/* a closing word set wholly in italic (Mangia.) stands at the heading's size, not at the size of a turn inside a heading */
+html:not(.ed) .d1.d1-it em{font-size:.86em;line-height:1.05}

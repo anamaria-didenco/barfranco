@@ -165,6 +165,14 @@ on the first screen or the events covers; none under reduced motion). New pages:
   second framed card is gone) and its room chapter is 02. Christmas shows prices once, on the menu card (the three top cards carry
   the name and one line). **The evening version no longer switches itself on after 9pm** (`isNight()` in `editorial.js`; it made the
   dining pages Deep Red while Home, Restaurant and the events pages stayed Paper); `?lights=night` still previews it.
+- **The curated pass (owner, Dec 2026: "more premium and high-end, curated and designed").** Home's chapter mark runs through every
+  page: a numbered label is written `<p class="eb ch"><span class="ch-n">01</span><span class="ch-d"> · </span>label</p>` and the number
+  stands upright over a short hairline (full width on phones). From 1240px a two-part chapter (`.sec > .wrap.g2`, not the events
+  pages) sits on Home's twelve columns: the mark in the margin, the words from column 3, the card, list or photograph from column 9;
+  a chapter with no number carries its label in the margin instead. The words under an opening photograph use the same columns
+  (title 1 to 8, line and ask from 9). Bookends: the closing section (`.sec.cta`) sets its last word on the left and its ask on
+  the right. On phones a chapter that opens on a photograph shows its mark first. A closing word wholly in italic takes
+  `class="d1 d1-it"`. All in the last block of `site-ed.css`; write new chapters with the same markup.
 - **Restaurant is on Home's system** (`html.ed.ed-rest`, `home-ed.css` + `home-ed.js` instead of `site-ed.*`): a full-screen room hero
   with the title on it (flat Deep Red veil), 01 The room, a daylight film still, 02 What we cook (a dish and the printed pasta card),
   03 The evening on Deep Red, 04 Getting here, 05 Book with the widget. Restaurant-only styles at the end of `home-ed.css`.
