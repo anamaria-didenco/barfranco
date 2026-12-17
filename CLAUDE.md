@@ -173,6 +173,10 @@ on the first screen or the events covers; none under reduced motion). New pages:
   (title 1 to 8, line and ask from 9). Bookends: the closing section (`.sec.cta`) sets its last word on the left and its ask on
   the right. On phones a chapter that opens on a photograph shows its mark first. A closing word wholly in italic takes
   `class="d1 d1-it"`. All in the last block of `site-ed.css`; write new chapters with the same markup.
+- **Groups of eight or more dine on Trust Franco (owner, Dec 2026).** The line beside the booking widget on Book a table and
+  Restaurant reads "Eight or more … dine on Trust Franco" (linked to `/menus/#sheet-food`); it replaced "Ten or more: the functions
+  team tailors the night". Home's booking panel (`hm-experience.js`) says the same. The text inside the NowBookIt widget itself is
+  set in NowBookIt's own settings, not in this repo.
 - **Restaurant is on Home's system** (`html.ed.ed-rest`, `home-ed.css` + `home-ed.js` instead of `site-ed.*`): a full-screen room hero
   with the title on it (flat Deep Red veil), 01 The room, a daylight film still, 02 What we cook (a dish and the printed pasta card),
   03 The evening on Deep Red, 04 Getting here, 05 Book with the widget. Restaurant-only styles at the end of `home-ed.css`.
