@@ -2,6 +2,10 @@
 (function(){
 var R=document.documentElement,$=function(s,c){return(c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)R.classList.add('calm');
+/* dated things take themselves down: an element with data-until="2026-12-24" leaves the page from that day on (New Zealand
+   summer time). The footer's year keeps itself current. */
+(function(){var now=Date.now();$$('[data-until]').forEach(function(e){var t=Date.parse(e.getAttribute('data-until')+'T00:00:00+13:00');if(t&&now>=t&&e.parentNode)e.parentNode.removeChild(e)});
+$$('.legal span,footer span').forEach(function(e){if(/^© Bar Franco \d{4}$/.test(e.textContent.trim()))e.textContent='© Bar Franco '+new Date().getFullYear()})})();
 function calm(){return R.classList.contains('calm')}
 function lerp(a,b,k){return a+(b-a)*k}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
