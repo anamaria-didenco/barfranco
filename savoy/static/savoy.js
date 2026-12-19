@@ -126,3 +126,12 @@ function fromHash(){const h=location.hash.replace(/^#(sheet-)?/,'');show(/^(drin
 tabs.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href').slice(1);history.replaceState(null,'','#'+id);show(id);const top=$('#mtabs').getBoundingClientRect().top+scrollY-96;if(scrollY>top)scrollTo({top,behavior:RM?'auto':'smooth'})}));
 addEventListener('hashchange',fromHash);fromHash();
 }
+
+/* manifesto milanese: each poster's word slides in once, and the masthead takes the field and ink of the poster beneath it */
+if(has('.po')){
+const pos=$$('.po'),nav=$('#nav');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+pos.forEach(p=>io.observe(p));
+const ink=p=>{const al=p.classList.contains('almond');nav.style.setProperty('--mi',al?'var(--dark)':'var(--cream)');nav.style.setProperty('--mb',al?'var(--almond)':p.classList.contains('deep')?'var(--dark)':'var(--accent)')};
+let cur;const under=()=>{const p=pos.findLast(p=>p.getBoundingClientRect().top<=36)||pos[0];if(p!==cur){cur=p;ink(p)}};addEventListener('scroll',under,{passive:true});addEventListener('resize',under);under();
+}
