@@ -2,6 +2,10 @@
 (function(){
 var R=document.documentElement,$=function(s,c){return(c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)R.classList.add('calm');
+/* dated things take themselves down: an element with data-until="2026-12-24" leaves the page from that day on (New Zealand
+   summer time). The footer's year keeps itself current. */
+(function(){var now=Date.now();$$('[data-until]').forEach(function(e){var t=Date.parse(e.getAttribute('data-until')+'T00:00:00+13:00');if(t&&now>=t&&e.parentNode)e.parentNode.removeChild(e)});
+$$('.legal span,footer span').forEach(function(e){if(/^© Bar Franco \d{4}$/.test(e.textContent.trim()))e.textContent='© Bar Franco '+new Date().getFullYear()})})();
 function calm(){return R.classList.contains('calm')}
 function lerp(a,b,k){return a+(b-a)*k}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
@@ -12,7 +16,10 @@ function nz(){var p={};try{new Intl.DateTimeFormat('en-NZ',{timeZone:'Pacific/Au
 function lget(k){try{return localStorage.getItem(k)}catch(e){return null}}function lset(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 var lights=new URLSearchParams(location.search).get('lights')||lget('bf-lights')||'auto';
 if(lget('bf-motion')==='calm')R.classList.add('calm');
-function isNight(){if(lights==='night')return true;if(lights==='day')return false;var h=nz().h;return h>=21||h<4}
+/* owner, Dec 2026: the evening version no longer switches itself on after 9pm (it turned the dining pages Deep Red while Home,
+   Restaurant and the events pages stayed Paper, so the colours flipped from page to page). ?lights=night still shows it.
+   To bring the 9pm switch back: return lights==='night'||(lights!=='day'&&(nz().h>=21||nz().h<4)) */
+function isNight(){return lights==='night'}
 /* the four events pages (html.sd) have no night palette: they keep their day colours after 9pm */
 R.classList.toggle('night',isNight()&&!R.classList.contains('sd'));
 

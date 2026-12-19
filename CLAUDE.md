@@ -158,6 +158,45 @@ on the first screen or the events covers; none under reduced motion). New pages:
   The everyday food and drinks menus are consumer prices and carry no GST note.
 - **Walk-ins are "always welcome" (owner, Dec 2026), never "at the bar":** the Walk-ins line on Restaurant, Book a table and Pasta
   fresca reads "always welcome", and Home's A table tonight says "Walk-ins always welcome."
+- **December 2026 design fixes (owner: "fix everything").** Our story is set to be read on desktop: the reading column starts about a
+  quarter of the way in, at a larger size, with less air between its short sections (`.pg-story` block at the end of `editorial.css`).
+  On phones the food sheet on Menus is at reading size like the drinks sheet (15px, the frame, title and centred courses kept); this
+  replaces the earlier "printed page scaled to the screen" call. Negroni bar has one section for the recipe and the drinks menu (the
+  second framed card is gone) and its room chapter is 02. Christmas shows prices once, on the menu card (the three top cards carry
+  the name and one line). **The evening version no longer switches itself on after 9pm** (`isNight()` in `editorial.js`; it made the
+  dining pages Deep Red while Home, Restaurant and the events pages stayed Paper); `?lights=night` still previews it.
+- **The curated pass (owner, Dec 2026: "more premium and high-end, curated and designed").** Home's chapter mark runs through every
+  page: a numbered label is written `<p class="eb ch"><span class="ch-n">01</span><span class="ch-d"> · </span>label</p>` and the number
+  stands upright over a short hairline (full width on phones). From 1240px a two-part chapter (`.sec > .wrap.g2`, not the events
+  pages) sits on Home's twelve columns: the mark in the margin, the words from column 3, the card, list or photograph from column 9;
+  a chapter with no number carries its label in the margin instead. The words under an opening photograph use the same columns
+  (title 1 to 8, line and ask from 9). Bookends: the closing section (`.sec.cta`) sets its last word on the left and its ask on
+  the right. On phones a chapter that opens on a photograph shows its mark first. A closing word wholly in italic takes
+  `class="d1 d1-it"`. All in the last block of `site-ed.css`; write new chapters with the same markup.
+- **Groups of eight or more dine on Trust Franco (owner, Dec 2026).** The line beside the booking widget on Book a table and
+  Restaurant reads "Eight or more … dine on Trust Franco" (linked to `/menus/#sheet-food`); it replaced "Ten or more: the functions
+  team tailors the night". Home's booking panel (`hm-experience.js`) says the same. The text inside the NowBookIt widget itself is
+  set in NowBookIt's own settings, not in this repo.
+- **Housekeeping pass (owner, 17 Dec 2026: "fix everything").**
+  - **Dated things take themselves down.** An element with `data-until="2026-12-24"` leaves the page from that day on
+    (`editorial.js`, New Zealand summer time). In use: the Christmas link in every main menu and Functions' Christmas band
+    (24 December), Corporate's "Christmas at Franco" label, and the holiday closure lines (6 January). The footer year updates itself.
+    Next season, put the Christmas link back in the menus with a new date.
+  - **Holiday closure, said to diners too:** "closed 24 December to 5 January" beside the booking widget on Book a table and
+    Restaurant, in Contact's list and on Home's A table tonight, plus `specialOpeningHoursSpecification` in Home's and Contact's
+    schema. Taken from the owner's October rule for the venue; change the dates in those places if they differ for diners.
+  - **No year on the Events pack or the Weddings menu cover** (the page title, the `h1` and the labels); the PDFs keep their file names.
+  - **A reviews line** ("Reviews … read them on Google") sits beside the booking widget on Book a table and Restaurant. No star
+    figure is printed anywhere: never invent one.
+  - **Before the stadium's group chapter** reads "Eight or more? Dine on Trust Franco. The events team sets you up."
+  - **Events pages, one photo set fewer:** the two-photo band under the facts (`.sd-band2`) is gone from Functions, Corporate events,
+    Christmas and Private dining; the page goes from the facts straight to chapter 01. The second hero photograph the stylesheet was
+    hiding is out of the markup on Aperitivo, Negroni bar, Pasta fresca, Before the stadium, Weddings and the Events pack.
+  - **Repeated photographs: 26 shots down to 10.** Corporate events, Christmas and Private dining took photographs no other page
+    shows (the `events-2026/` set, `hero-table`, `bar-room-day`, `red-plaster-booth`, `curtains-through` and the photographs freed
+    from the bands). Still repeating: the Events pack shares six with Home, Christmas and Corporate; Home's gallery shares the
+    parmigiana with Menus; `open-kitchen` (Restaurant, Private dining); `level2-dining-room` (Home, Christmas). Those need new
+    photographs. Not used on purpose: `level2-restaurant` (too dark) and every unused file that shows the old artichoke lamps.
 - **Restaurant is on Home's system** (`html.ed.ed-rest`, `home-ed.css` + `home-ed.js` instead of `site-ed.*`): a full-screen room hero
   with the title on it (flat Deep Red veil), 01 The room, a daylight film still, 02 What we cook (a dish and the printed pasta card),
   03 The evening on Deep Red, 04 Getting here, 05 Book with the widget. Restaurant-only styles at the end of `home-ed.css`.

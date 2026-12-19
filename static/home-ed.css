@@ -304,3 +304,5 @@ html.ed .hf-act .hx-acts a.cta:not(.cta-fill):hover::after{opacity:1}
 /* the narrowest phones (320px): a chapter heading's longest word ("YOUR PEOPLE.") was wider than the column and pushed the page sideways */
 @media (max-width:350px){html.ed .ed-ch .ed-h{font-size:8.4vw}}
 @media (max-width:350px){.ed-rhero .ed-h{font-size:7.3vw}}
+/* Restaurant on phones: chapter 02 reads number, words, the dish, then the pasta card (the card came before its heading) */
+@media (max-width:860px){.ed-r2 .ed-tx{order:1}.ed-r2 .ed-r2-ph{order:2}.ed-r2 .ed-r2-card{order:3}}
