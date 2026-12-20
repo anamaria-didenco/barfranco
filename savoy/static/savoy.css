@@ -1102,7 +1102,10 @@ body:not(.hm) .hero::before{background:linear-gradient(180deg,rgba(108,6,0,.2),r
 @media(max-width:900px){body:has(.dock) .nav .r .btn{display:none}}
 
 /* ==== manifesto milanese: the page is a sequence of posters, each one composed as an artwork: one colour field, one hard-cropped photograph placed differently each time, one word, the dog colophon (DESIGN.md) ==== */
-.mf{scroll-snap-type:y proximity}
+.mf{scroll-snap-type:y proximity;--almond:var(--cream)}
+/* two colours only (owner's call, December 2026): the cream ground and the burgundy ink; Bright Red is not used on the posters, the dock or the buttons */
+.mf .dock a.fill{background:var(--dark)}
+.mf .dock a.fill::after{content:none}
 .mf .nav{color:var(--mi,var(--cream))}
 .mf .nav::before{background:var(--mb,var(--accent));opacity:1}
 .mf .nav .btn.out,.mf .nav.solid .btn.out{color:var(--mi,var(--cream))}
@@ -1115,8 +1118,8 @@ body:not(.hm) .hero::before{background:linear-gradient(180deg,rgba(108,6,0,.2),r
 .po.deep{background:var(--dark);color:var(--cream)}
 /* the page sits on Almond; posters on the same ground are separated by one hairline, the edge of the sheet */
 .po.almond+.po.almond{border-top:1px solid color-mix(in srgb,var(--dark) 22%,transparent)}
-.po.almond .btn.fill{background:var(--accent);border-color:var(--accent);color:var(--cream)}
-.po.almond .btn.fill:hover{background:var(--dark);border-color:var(--dark)}
+.po.almond .btn.fill{background:var(--dark);border-color:var(--dark);color:var(--cream)}
+.po.almond .btn.fill:hover{background:var(--cream);color:var(--dark)}
 .po .ph{position:relative;overflow:hidden}
 .po .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .po .tx{padding:calc(var(--hd) + 6vh) var(--g) var(--g);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
