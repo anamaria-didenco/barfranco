@@ -16,7 +16,10 @@
 
 ## The poster (`.po`)
 - Each screen is one poster: `min-height:100svh`, a two-column grid on desktop (text column and photograph), snapping into place as you scroll.
-- One colour field per poster: `.red` (Bright Red field, Almond ink), `.almond` (Almond field, Deep Red ink), `.deep` (Deep Red field, Almond ink). Never two of the same colour adjacent; the page opens on Bright Red.
+- One colour field per poster: `.red` (Bright Red field, Almond ink), `.almond` (Almond field, Deep Red ink), `.deep` (Deep Red field, Almond ink). Never two of the same colour adjacent; the page opens on Almond, the printed-poster ground, so the Deep Red script can hang out of the photograph.
+- **Each poster is composed as an artwork, never the same module twice.** Four compositions, one grammar: `.title` (the photograph across the whole width, cut as a film still; the script hangs down out of it onto the field, the one place type meets a photograph), `.po-card` (a photograph printed small inside a double rule, the field around it), `.po-still` (the photograph takes most of the frame, the word keeps a narrow column), `.po-strip` (a narrow vertical cut of the photograph, the word takes the field). `.flip` puts the photograph on the left.
+- **The colophon.** Every poster ends on the dog and his glass (`illustrations/dog-glass.svg`, `.colo`) and the one line a printed poster carries at its foot: Bar Franco · 166 Cashel Street · from 4pm. It is the signature; nothing else on the site repeats it.
+- Home's hero is the table from above with the Negroni, the spritz and the Bar Franco menu (`aperitivo-table-menus.jpg`): no other brand's glass opens the page.
 - One photograph per poster, cut hard at the frame (`object-fit:cover`), never captioned, never with text on it. `.flip` puts the photograph on the left.
 - The word (`h2.word`) is Marsha at `clamp(36px,4.6vw,64px)`, set to the top-left of the text column; its English line (`small`) is Affairs italic beneath. One short paragraph and one underlined ask (`.ask`) sit at the foot of the column.
 - A vertical number in the margin (`.num`: `01 · Manifesto`) counts the posters; it hides on phones.
@@ -25,7 +28,7 @@
 - The masthead lies on the poster beneath it and takes its field and ink (`--mb`, `--mi`, set by `savoy.js`).
 
 ## Motion
-- Title sequence: each poster's word, script and foot slide in once from the side the photograph is not on (0.6s), when the poster is a sixth on screen. Off under reduced motion.
+- Title sequence: each poster's photograph is slid across the field once, a clip-path wipe from the field's edge (0.8 s), like a card across a tray, when the poster is an eighth on screen; the title's photograph drops in from above. The words never move. Off under reduced motion.
 - The lift and the curtain are unchanged.
 
 ## Phones
