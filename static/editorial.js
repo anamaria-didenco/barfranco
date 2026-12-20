@@ -203,12 +203,12 @@ mast.addEventListener('focusin',function(){if(state==='away')set('up')});
    Only real photographs (/images/…), only where the picture fills its frame, so captions never get grain. */
 (function(){
 var D=document;
-function film(img){var box=img.parentNode;if(!box||box.querySelector(':scope > .film'))return;
+function film(img){var box=img.parentNode,at=img;if(box&&box.tagName==='PICTURE'){at=box;box=box.parentNode}if(!box||box.querySelector(':scope > .film'))return;
  /* layout sizes, not on-screen ones: the reveal briefly scales the picture */
  var bw=box.offsetWidth,bh=box.offsetHeight,iw=img.offsetWidth,ih=img.offsetHeight;
  if(bw&&iw&&(bw-iw>4||bh-ih>4)&&getComputedStyle(img).position!=='absolute')return;
  if(getComputedStyle(box).position==='static')box.style.position='relative';
- var f=D.createElement('i');f.className='film';f.setAttribute('aria-hidden','true');img.insertAdjacentElement('afterend',f)}
+ var f=D.createElement('i');f.className='film';f.setAttribute('aria-hidden','true');at.insertAdjacentElement('afterend',f)}
 function all(){[].slice.call(D.querySelectorAll('img[src*="/images/"]')).forEach(function(i){if(i.closest('.mast,footer,#legal,.walk-ov'))return;if(i.complete)film(i);else i.addEventListener('load',function(){film(i)},{once:true})})}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',all);else all();
 })();

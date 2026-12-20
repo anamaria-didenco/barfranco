@@ -197,6 +197,21 @@ on the first screen or the events covers; none under reduced motion). New pages:
     from the bands). Still repeating: the Events pack shares six with Home, Christmas and Corporate; Home's gallery shares the
     parmigiana with Menus; `open-kitchen` (Restaurant, Private dining); `level2-dining-room` (Home, Christmas). Those need new
     photographs. Not used on purpose: `level2-restaurant` (too dark) and every unused file that shows the old artichoke lamps.
+- **Opening photographs, sharper on wide screens (Dec 2026).** The opening photographs are upright files about 934px wide, so a wide
+  screen showed one band of each, enlarged and soft. From 1100px each opening photograph (Home, Restaurant, Menus, Book a table,
+  Aperitivo, Negroni bar, Pasta fresca, Before the stadium, Weddings, Events pack, Contact) is served a ready-made copy of that band
+  from `images/wide/` (2000px, enlarged with a sharper filter and a light unsharp mask) through
+  `<picture><source media="(min-width:1100px)" …><img class="wide-ok" …></picture>`; phones and tablets keep the upright file.
+  `tools/wide-hero.py` makes the copy (file, then the band's centre as a fraction down the picture). **When you change an opening
+  photograph, make its wide copy again or take the `<source>` out.** `<picture>` is `display:contents`; `editorial.js` puts the film
+  layer after it. Vouchers' photograph is already 1800px wide and has no copy. This is crisper, not new detail: real sharpness
+  still needs wide originals from the owner.
+- **Events covers read from the left on wide screens (Dec 2026).** On Functions, Corporate events, Christmas and Private dining, from
+  1100px the banner word keeps the full width and under it the line and the lede sit on the left, the notes and the three asks
+  (wrapped in `.sd-acts`) on the right from column 9. Phones and tablets keep the centred cover. Last block of `sd-events.css`.
+- **Weddings' opening photograph is `restaurant-set-for-event.jpg`** (the white-table room; it carried `.ph-m`, the one the page
+  showed). The housekeeping pass removed it by mistake and showed `event-table-setting.jpg` for three days; that candlelit table is
+  now Private dining's first night photograph. Before removing "the hidden" one of two hero photographs, check which has `.ph-m`.
 - **Restaurant is on Home's system** (`html.ed.ed-rest`, `home-ed.css` + `home-ed.js` instead of `site-ed.*`): a full-screen room hero
   with the title on it (flat Deep Red veil), 01 The room, a daylight film still, 02 What we cook (a dish and the printed pasta card),
   03 The evening on Deep Red, 04 Getting here, 05 Book with the widget. Restaurant-only styles at the end of `home-ed.css`.

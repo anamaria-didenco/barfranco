@@ -477,3 +477,22 @@ html.sd .sd-rev-g a{display:inline-block;padding:5px 0}
  html.sd .sd-fcard>div{border:0;padding:0}
  html.sd .sd-fcard .card-em{display:none}
 }
+
+/* ==== The cover's words on the page's columns (Dec 2026). The banner word keeps the full width; under it, on wide
+   screens, the words read from the left like every other page: the line and the lede on the left, the notes and the
+   three asks on the right from column 9, level with the foot of the lede. Phones keep the centred cover.
+   .sd-acts wraps the notes and the asks so they move as one. ==== */
+.sd-acts{display:grid;gap:inherit;justify-items:center;width:100%}
+@media (min-width:1100px){
+ html.sd .sd-cv{--ex:max(0px,calc((100vw - 1440px) / 2));grid-template-columns:calc(var(--ex) + (100% - 2 * var(--ex)) * 2 / 3 + 16px) minmax(0,1fr);column-gap:0!important;justify-items:stretch;text-align:left}
+ html.sd .sd-cv>.sd-strip,html.sd .sd-cv>.sd-h1{grid-column:1/-1}
+ html.sd .sd-cv>.sd-strip{justify-self:center}
+ html.sd .sd-cv>.sd-h1{grid-row:2;justify-items:stretch}
+ html.sd .sd-h1 .sd-sub{justify-self:start;text-align:left;margin-left:var(--ex);max-width:26ch!important}
+ html.sd .sd-cv>.sd-lede{grid-column:1;grid-row:3;justify-self:start;text-align:left;max-width:none;width:min(100%,calc(var(--ex) + 46ch));padding-left:var(--ex)!important;padding-right:24px!important;margin-top:clamp(4px,.8vw,12px)}
+ html.sd .sd-cv>.sd-acts{grid-column:2;grid-row:2/4;align-self:end;justify-items:start;text-align:left;gap:10px;padding:0 var(--ex) 4px 0!important;position:relative;z-index:1}
+ html.sd .sd-acts .sd-facts{flex-direction:column;align-items:flex-start;gap:4px}
+ html.sd .sd-acts .sd-facts li,html.sd .sd-acts .sd-facts li:nth-child(2){padding:0;border-left:0}
+ html.sd .sd-acts .sd-note{text-align:left;margin:0}
+ html.sd .sd-acts .sd-lines{justify-content:flex-start;width:auto;margin-top:8px}
+}
