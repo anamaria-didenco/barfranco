@@ -216,6 +216,21 @@ on the first screen or the events covers; none under reduced motion). New pages:
 - **Weddings' opening photograph is `restaurant-set-for-event.jpg`** (the white-table room; it carried `.ph-m`, the one the page
   showed). The housekeeping pass removed it by mistake and showed `event-table-setting.jpg` for three days; that candlelit table is
   now Private dining's first night photograph. Before removing "the hidden" one of two hero photographs, check which has `.ph-m`.
+- **Opening photographs from the October 2026 shoot (owner, 21 Dec 2026: "you do this … wide photos for the tops of the pages").**
+  The owner's Google Drive holds two photographers' deliveries. "Bar Franco - Oct 2026 - Jacob FK" (35 wide daylight photographs,
+  link-shared, fetched at 2400px from each file's share link) and "Bar Franco May26" (the warm film photographs most of the site
+  uses; private, so they cannot be fetched from a session: ask the owner to share that folder by link to rebuild the remaining
+  upright heroes from originals). Four pages now open on October photographs, toned warm and matte to sit with the rest (lift the
+  blacks, warm the white balance, slightly less colour): Restaurant `room-pendants-day`, Menus `vongole-focaccia-overhead`,
+  Pasta fresca `vongole-fork`, Book a table `table-set-spritz`. They are wide 2000px files with `-1400w/-800w/-480w` copies, so
+  they need no `images/wide/` copy and no `<picture>`: the inline `object-position` aims the upright phone cut and the lines at
+  the end of `site-ed.css` aim the wide desktop cut. Two more replace repeats: Private dining's kitchen (`kitchen-pass-day`) and
+  Christmas's Restaurant photograph (`room-copper-lamps-day`). Repeated shots are now 7, every one of them shared with the Events
+  pack. The old hero files stay in `images/` unused (`restaurant-room-hero`, `pici-cacio-e-pepe`, `fig1-the-pour`).
+- **The Christmas page rolls itself into next season (Dec 2026).** From 24 December the "December Fridays" strip leaves
+  (`data-until`), and every events calendar with `data-close` starts from January once this December's last day has passed, so
+  Christmas shows next November and December. The page title and descriptions carry no year. Next season: put the strip back
+  with the new Fridays in `<b id="sdAvailD" data-year="…">` and the Christmas link back in the menus.
 - **Restaurant is on Home's system** (`html.ed.ed-rest`, `home-ed.css` + `home-ed.js` instead of `site-ed.*`): a full-screen room hero
   with the title on it (flat Deep Red veil), 01 The room, a daylight film still, 02 What we cook (a dish and the printed pasta card),
   03 The evening on Deep Red, 04 Getting here, 05 Book with the widget. Restaurant-only styles at the end of `home-ed.css`.

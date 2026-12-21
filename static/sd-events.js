@@ -118,7 +118,9 @@ var G=$('#sdG'),hold=$('#sdHold'),dogC=new Dog($('#dogC'));dogs.push(dogC);
 function nz(){var p={};new Intl.DateTimeFormat('en-NZ',{timeZone:'Pacific/Auckland',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});return{y:+p.year,m:+p.month-1,d:+p.day}}
 function U(y,m,d){return Date.UTC(y,m,d)}
 function wd(y,m,d){return new Date(U(y,m,d)).getUTCDay()}
-var T=nz(),TU=U(T.y,T.m,T.d),MONTHS=[0,1,2,3,4,5,6,7,8,9,10,11].map(function(i){var m=T.m+i;return{y:T.y+Math.floor(m/12),m:m%12}}),mi=0;
+/* once this December's last bookable day has passed (data-close), the calendar starts from January, so the
+   Christmas page shows next November and December and no month with nothing left to pick */
+var T=nz(),TU=U(T.y,T.m,T.d),SK=(hold&&hold.dataset.close&&T.m===11&&T.d>=+hold.dataset.close)?1:0,MONTHS=[0,1,2,3,4,5,6,7,8,9,10,11].map(function(i){var m=T.m+i+SK;return{y:T.y+Math.floor(m/12),m:m%12}}),mi=0;
 var ONLY=hold&&hold.dataset.months?hold.dataset.months.split(',').map(Number):null;MONTHS=(ONLY?MONTHS.filter(function(x){return ONLY.indexOf(x.m)>-1}):MONTHS).slice(0,ONLY?ONLY.length:4);
 function iso(y,m,d){return y+'-'+(m<9?'0':'')+(m+1)+'-'+(d<10?'0':'')+d}
 function parse(s){var p=s.split('-');return{y:+p[0],m:+p[1]-1,d:+p[2]}}

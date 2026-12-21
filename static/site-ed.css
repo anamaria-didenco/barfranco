@@ -169,3 +169,12 @@ html:not(.ed):not(.sd) .sec.cta>.wrap>.d1{max-width:none;font-size:clamp(32px,4.
 @media (min-width:621px){html:not(.ed) .card li div i{min-width:44px}}
 /* a closing word set wholly in italic (Mangia.) stands at the heading's size, not at the size of a turn inside a heading */
 html:not(.ed) .d1.d1-it em{font-size:.86em;line-height:1.05}
+
+/* ==== Opening photographs from the October 2026 shoot (Jacob FK, toned warm to sit with the rest): these are wide
+   files, so one file serves every screen. The inline object-position aims the upright phone cut; these lines aim the
+   wide desktop cut. ==== */
+@media (min-width:901px){
+ [data-hero] .ph img[src*="vongole-focaccia-overhead"]{object-position:50% 50%!important}
+ [data-hero] .ph img[src*="vongole-fork"]{object-position:50% 46%!important}
+ [data-hero] .ph img[src*="table-set-spritz"]{object-position:50% 61%!important}
+}
