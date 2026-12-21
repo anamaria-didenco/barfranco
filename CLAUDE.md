@@ -182,9 +182,13 @@ on the first screen or the events covers; none under reduced motion). New pages:
     (`editorial.js`, New Zealand summer time). In use: the Christmas link in every main menu and Functions' Christmas band
     (24 December), Corporate's "Christmas at Franco" label, and the holiday closure lines (6 January). The footer year updates itself.
     Next season, put the Christmas link back in the menus with a new date.
-  - **Holiday closure, said to diners too:** "closed 24 December to 5 January" beside the booking widget on Book a table and
-    Restaurant, in Contact's list and on Home's A table tonight, plus `specialOpeningHoursSpecification` in Home's and Contact's
-    schema. Taken from the owner's October rule for the venue; change the dates in those places if they differ for diners.
+  - **Holiday hours for diners (corrected 21 Dec 2026 from the owner's own emails to The Crossing and to her team):** closed 24 and
+    25 December, open Boxing Day and Sunday 27 December, closed from 28 December, back Tuesday 5 January. Two lines say so beside
+    the booking widget on Book a table and Restaurant and in Contact's list ("Christmas … closed 24 and 25 December", gone on the
+    26th; "New Year … closed from 28 December, back 5 January", gone on 5 January), one sentence on Home's A table tonight, and two
+    closed ranges in `specialOpeningHoursSpecification` on Home and Contact. The first version said "closed 24 December to
+    5 January", which is the events rule, not the diners' hours: never assume the two are the same. The events pages keep
+    "Closed 24 December to 5 January" for functions.
   - **No year on the Events pack or the Weddings menu cover** (the page title, the `h1` and the labels); the PDFs keep their file names.
   - **A reviews line** ("Reviews … read them on Google") sits beside the booking widget on Book a table and Restaurant. No star
     figure is printed anywhere: never invent one.
